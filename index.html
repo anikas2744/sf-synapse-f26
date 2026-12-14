@@ -284,9 +284,9 @@ nav .brand{font-family:Anton,sans-serif;font-size:18px;white-space:nowrap}
   <div class="wrap">
     <div class="kicker">Contacts</div>
     <h2>Reach out</h2>
-    <p class="lead">Everyone who hosted us, grouped by firm, with LinkedIn and email. Pronunciation notes are included where we have them.</p>
+    <p class="lead">Everyone who hosted us, grouped by firm, with LinkedIn and an email request link. Pronunciation notes are included where we have them.</p>
     <table class="ctab"><thead><tr><th>Name</th><th>LinkedIn</th><th>Email</th></tr></thead><tbody id="ctab"></tbody></table>
-    <p class="note">Email links may not open from inside this page, so each address is shown with a Copy button.</p>
+    <p class="note">Host emails aren't posted publicly. Use Request email to ask Anika Sinha (anika_sinha@brown.edu) for an introduction or address.</p>
   </div>
 </section>
 
@@ -396,16 +396,16 @@ const firms=[
 const P={
 'Kunaal Patel':{f:'acrew',role:'Investor, AI and healthcare',say:'Pronounced koo-NAHL',li:'https://linkedin.com/in/kunaalpatel1'},
 'Aliisa Rosenthal':{f:'acrew',role:'General Partner · Brown \'05',say:'OpenAI\'s first sales leader',li:'https://linkedin.com/in/aliisa-rosenthal'},
-'Thomson Nguyen':{f:'yc',role:'Visiting Partner',say:'Cofounded Saga Ventures; YC W14',li:'https://linkedin.com/in/randomforest',em:'thomson@ycombinator.com'},
-'Wayee Chu':{f:'reach',role:'Cofounder and General Partner',say:'Learning, work and health',li:'https://linkedin.com/in/wayeechu',em:'wayee@reachcapital.com'},
-'Caoimhe MacRunnels':{f:'reach',role:'Principal, health tech',say:'Pronounced KEE-va',li:'https://linkedin.com/in/caoimhe-macrunnels-9ab496b6',em:'caoimhe@reachcapital.com'},
+'Thomson Nguyen':{f:'yc',role:'Visiting Partner',say:'Cofounded Saga Ventures; YC W14',li:'https://linkedin.com/in/randomforest'},
+'Wayee Chu':{f:'reach',role:'Cofounder and General Partner',say:'Learning, work and health',li:'https://linkedin.com/in/wayeechu'},
+'Caoimhe MacRunnels':{f:'reach',role:'Principal, health tech',say:'Pronounced KEE-va',li:'https://linkedin.com/in/caoimhe-macrunnels-9ab496b6'},
 'Peter Welinder':{f:'openai',role:'VP and GM, consumer hardware',say:'Led the in-person AMA',li:'https://linkedin.com/in/welinder'},
 'Sarah Friar':{f:'openai',role:'CFO',say:'AMA via video',li:'https://linkedin.com/in/sarah-friar'},
 'Sam Altman':{f:'openai',role:'CEO and cofounder',say:'Joined via video call',li:'https://www.linkedin.com/in/samaltman'},
-'Rachel Quock':{f:'openai',role:'Events team',say:'Coordinated our visit',em:'rachel.quock@c-openai.com'},
-'Lauren Speiser':{f:'openai',role:'Experience design',say:'Hosted us on site',li:'https://www.linkedin.com/in/lauren-speiser/',em:'speiser@openai.com'},
-'Owen Colby':{f:'a16z',role:'Investing Partner, AI Infrastructure',say:'Brown alum · cybersecurity',li:'https://linkedin.com/in/owencolby',em:'ocolby@a16z.com'},
-'Jonathan Nirenberg':{f:'cowboy',role:'Principal',say:'Goes by Jonny',li:'https://linkedin.com/in/jonathan-nirenberg',em:'jonny@cowboy.vc'}
+'Rachel Quock':{f:'openai',role:'Events team',say:'Coordinated our visit'},
+'Lauren Speiser':{f:'openai',role:'Experience design',say:'Hosted us on site',li:'https://www.linkedin.com/in/lauren-speiser/'},
+'Owen Colby':{f:'a16z',role:'Investing Partner, AI Infrastructure',say:'Brown alum · cybersecurity',li:'https://linkedin.com/in/owencolby'},
+'Jonathan Nirenberg':{f:'cowboy',role:'Principal',say:'Goes by Jonny',li:'https://linkedin.com/in/jonathan-nirenberg'}
 };
 const ini=n=>n.replace(/\(.*?\)/g,'').split(' ').filter(Boolean).map(w=>w[0]).slice(0,2).join('');
 const colOf=n=>cols[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%cols.length];
@@ -532,9 +532,9 @@ const back=[
 $('#backgrid').innerHTML=back.map(b=>`<div class="bk"><b>${esc(b[0])}</b><p>${esc(b[1])}</p></div>`).join('');
 
 /* ---------- contacts ---------- */
+const req=(n,firm)=>'mailto:anika_sinha@brown.edu?subject='+encodeURIComponent(`Requesting email for ${n} (${firm})`)+'&body='+encodeURIComponent(`Hi Anika,\n\nCould you share ${n}'s email from ${firm}? I'd like to reach out about:\n\n\nThanks!`);
 const ct=$('#ctab');
-ct.innerHTML=firms.filter(f=>f.people.length).map(f=>`<tr class="grp"><td colspan="3">${esc(f.name)}</td></tr>`+f.people.map(n=>{const p=P[n];return `<tr><td><div class="who"><div class="av" style="--c:${colOf(n)}">${esc(ini(n))}</div><div><b>${esc(n)}</b><small>${esc(p.role)} · ${esc(p.say)}</small></div></div></td><td>${p.li?`<a class="li" href="${esc(p.li)}" target="_blank" rel="noopener">LinkedIn ↗</a>`:'<small>Not listed</small>'}</td><td>${p.em?`<div class="mail"><code>${esc(p.em)}</code><button class="copy" data-e="${esc(p.em)}">Copy</button></div>`:'<small>Not listed</small>'}</td></tr>`}).join('')).join('');
-ct.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.e);b.textContent='Copied'}catch(x){b.textContent='Select to copy'}setTimeout(()=>b.textContent='Copy',1600)});
+ct.innerHTML=firms.filter(f=>f.people.length).map(f=>`<tr class="grp"><td colspan="3">${esc(f.name)}</td></tr>`+f.people.map(n=>{const p=P[n];return `<tr><td><div class="who"><div class="av" style="--c:${colOf(n)}">${esc(ini(n))}</div><div><b>${esc(n)}</b><small>${esc(p.role)} · ${esc(p.say)}</small></div></div></td><td>${p.li?`<a class="li" href="${esc(p.li)}" target="_blank" rel="noopener">LinkedIn ↗</a>`:'<small>Not listed</small>'}</td><td><a class="li" href="${req(n,f.name)}">Request email ↗</a></td></tr>`}).join('')).join('');
 }
 </script>
 </body>
