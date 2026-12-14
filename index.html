@@ -419,9 +419,9 @@ if(!reduce)hero.addEventListener('pointermove',e=>{if(innerWidth<=820)return;con
 
 /* ---------- photos ---------- */
 const photos=[
-['img/img_1762.jpg','Day 1 · touchdown',3/4,-30,-26,15,-6],
+['img/img_1762.jpg','Day 1 · touchdown',3/4,-25,-16,13,-5,6],
 ['img/acrew_group.jpg','Acrew Capital',4/3,-34,8,20,4],
-['img/sfmoma.jpg','SFMOMA',3/4,-15,-30,12,3],
+['img/sfmoma.jpg','SFMOMA',4/3,-9,-32,15,3],
 ['img/yc2.jpg','Y Combinator',16/9,20,-33,17,-3],
 ['img/img_7175.jpg','OpenAI',4/3,33,-20,19,5],
 ['img/img_7177.jpg','AMA with Sarah Friar',4/3,34,17,18,-4],
@@ -445,15 +445,16 @@ function spread(){
   const sx=innerWidth<600?1.15:1,sy=innerWidth<600?1.05:1;
   phs.forEach((el,i)=>{const d=photos[i],k=.08+.92*p;
     el.style.transform=`translate(-50%,-50%) translate(${d[3]*k*sx}vw,${d[4]*k*sy}vh) rotate(${d[6]*(1.6-p*.6)+(1-p)*(i%2?14:-14)}deg) scale(${.55+.45*p})`;
-    el.style.zIndex=Math.round(p*10)+i%3});
+    el.style.zIndex=Math.round(p*10)+(d[7]||i%3)});
 }
 addEventListener('scroll',()=>requestAnimationFrame(spread),{passive:true});addEventListener('resize',spread);spread();
 
 /* rail */
 const rail=$('#rail');
-const railCap={'img/img_1762.jpg':'Landed at SFO, carry-ons only','img/acrew_group.jpg':'Thursday 1:00 PM in Jackson Square','img/sfmoma.jpg':'Free afternoon at the museum','img/yc2.jpg':'Partner conversation and dinner in Dogpatch','img/img_7175.jpg':'Mission Bay with the consumer hardware lead','img/img_7177.jpg':'CFO AMA over video','img/img_7179.jpg':'Another AMA on the big screen','img/img_7204.jpg':'The merch wall','img/img_2748.jpg':'Reading up between sessions','img/img_2859.jpg':'Sand Hill Road with a Brown alum','img/img_2882.jpg':'The hat wall in Palo Alto','img/rooftop.jpg':'Bay views from the Mission Bay roof','img/img_7236.jpg':'The whole crew in the OpenAI lobby','img/reach.jpg':'Friday 9:00 AM, hats on','img/brunch.jpg':'Brunch with a Brown alum from Rapyd before flying home'};
+const railCap={'img/img_1762.jpg':'Landed at SFO','img/acrew_group.jpg':'Thursday 1:00 PM in Jackson Square','img/sfmoma.jpg':'Free afternoon at the museum','img/yc2.jpg':'Partner conversation and dinner in Dogpatch','img/img_7175.jpg':'Mission Bay with the consumer hardware lead','img/img_7177.jpg':'CFO AMA over video','img/img_7179.jpg':'Another AMA on the big screen','img/img_7204.jpg':'The merch wall','img/img_2748.jpg':'Reading up between sessions','img/img_2859.jpg':'Sand Hill Road with a Brown alum','img/img_2882.jpg':'The hat wall in Palo Alto','img/rooftop.jpg':'Bay views from the Mission Bay roof','img/img_7236.jpg':'The whole crew in the OpenAI lobby','img/reach.jpg':'Friday 9:00 AM, hats on','img/brunch.jpg':'Brunch with a Brown alum from Rapyd before flying home'};
 const order=[0,1,2,3,13,12,10,4,11,5,9,6,7,8,14];
-rail.innerHTML=order.map(i=>`<figure><img src="${photos[i][0]}" alt="${esc(photos[i][1])}" loading="lazy"><figcaption><b>${esc(photos[i][1])}</b> · ${esc(railCap[photos[i][0]]||'')}</figcaption></figure>`).join('');
+const opos={'img/img_1762.jpg':'center 12%','img/brunch.jpg':'center 62%','img/img_7236.jpg':'center 40%'};
+rail.innerHTML=order.map(i=>`<figure><img style="object-position:${opos[photos[i][0]]||'center'}" src="${photos[i][0]}" alt="${esc(photos[i][1])}" loading="lazy"><figcaption><b>${esc(photos[i][1])}</b> · ${esc(railCap[photos[i][0]]||'')}</figcaption></figure>`).join('');
 const step=d=>{const w=rail.querySelector('figure').offsetWidth+16;rail.scrollBy({left:d*w,behavior:reduce?'auto':'smooth'})};
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
 rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
