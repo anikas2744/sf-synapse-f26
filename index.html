@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SF Synapse Fall 2026</title>
+<meta name="claude:search" content="A recap website for a student entrepreneurship trip to San Francisco, with a hero of venture firm name tiles floating around a program logo, a scroll-driven photo collage, and firm-by-firm notes. Visitors browse the students' backgrounds, recurring themes, takeaways from each visit, student reflection quotes and host contact details. Styled in deep brown, blush pink and red with condensed poster headlines, like a trip book or event recap microsite.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton@5.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5.1.0/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5.1.0/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5.1.0/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-mono@5.1.0/400.css">
+<style>
+:root{color-scheme:light dark;--brown:#4b3226;--deep:#33221a;--pink:#fbdde0;--red:#e5473a;--bg:light-dark(#f8efe9,#241812);--card:light-dark(#fff,#33231b);--ink:light-dark(#3a261c,#f6e6e2);--soft:light-dark(#7a6358,#c9b2aa);--line:light-dark(#ead9d0,#4a352b);--chip:light-dark(#f1e2d8,#3d2a21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.005em}
+h2{font-size:clamp(36px,6vw,64px)}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.sec{padding:88px 0}.lead{color:var(--soft);max-width:62ch;margin:14px 0 0;font-size:17px}
+.kicker{color:var(--red);font-weight:700;font-size:14px;margin-bottom:10px}
+.pill{font:12px/1 "DM Mono",monospace;border:1.5px solid currentColor;border-radius:99px;padding:6px 11px;white-space:nowrap;background:var(--card)}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
+nav .mark{width:22px;height:29px;color:var(--brown)}
+nav .links{display:flex;gap:18px;overflow-x:auto;font-size:14px;font-weight:500;margin-left:auto;scrollbar-width:none}
+nav .links a{text-decoration:none;white-space:nowrap;padding:8px 0}
+nav .links a:hover{color:var(--red)}
+nav .brand{font-family:Anton,sans-serif;font-size:18px;white-space:nowrap}
+@media(max-width:700px){nav .brand{display:none}nav .links{margin-left:0}}
+:root[data-theme=dark] nav .mark,@media(prefers-color-scheme:dark){}
+</style>
+<nav><div class="wrap">
+  <svg class="mark" viewBox="0 0 226 298" fill="none" stroke="currentColor" stroke-width="24" aria-label="Brown Entrepreneurship Program"><path d="M0 12H97M12 0V140C12 185 45 214 93 228M24 99H96M121 0V298M110 12H226M214 0V140C214 190 175 217 121 217"/></svg>
+  <span class="brand">SF Synapse</span>
+  <div class="links">
+    <a href="#photos">Photos</a><a href="#room">The room</a><a href="#themes">Themes</a><a href="#firms">Firms</a><a href="#voices">Voices</a><a href="#contacts">Contacts</a>
+  </div>
+</div></nav>
+
+<style>
+.hero{position:relative;min-height:max(680px,calc(100svh - 60px));display:grid;place-items:center;overflow:hidden;background:var(--bg)}
+.core{text-align:center;position:relative;z-index:2;padding:40px 20px}
+.core svg{width:clamp(64px,9vw,104px);height:auto;margin:0 auto 22px;color:var(--brown)}
+.core .tag{font-size:13px;font-weight:700;color:var(--soft);margin-bottom:10px}
+.core h1{font-size:clamp(56px,10vw,128px);color:var(--brown);line-height:.95}
+.core h1 span{display:block;color:var(--red)}
+.core p{margin:16px auto 0;max-width:36ch;color:var(--soft)}
+.core .cta{display:inline-block;margin-top:22px;background:var(--brown);color:var(--pink);text-decoration:none;padding:13px 22px;border-radius:99px;font-weight:700;font-size:15px}
+.tile{position:absolute;display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;z-index:1;animation:bob 7s ease-in-out infinite;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.tile .face{width:var(--s,118px);aspect-ratio:1;border-radius:22px;background:var(--card);display:grid;place-items:center;box-shadow:0 18px 30px -16px rgba(60,30,20,.35),0 2px 0 var(--line);transition:transform .3s}
+.tile:hover .face{transform:translateY(-6px) rotate(-2deg)}
+.tile .pill{color:var(--ink)}
+.wm{color:var(--brown);text-align:center;line-height:1}
+:root:where([data-theme=dark]) .wm,:root:where([data-theme=dark]) .core svg,:root:where([data-theme=dark]) .core h1,:root:where([data-theme=dark]) nav .mark{color:var(--pink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wm,:root:not([data-theme=light]) .core svg,:root:not([data-theme=light]) .core h1,:root:not([data-theme=light]) nav .mark{color:var(--pink)}}
+@keyframes bob{50%{translate:0 -12px}}
+@media(max-width:820px){
+ .hero{display:block;min-height:0;padding-bottom:40px}
+ .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 8px;padding:0 14px;max-width:560px;margin:0 auto}
+ .tile .face{width:min(84px,100%)!important}
+ .tile{position:static;transform:none!important;translate:none!important;animation:none}
+ .tile .pill{white-space:normal;text-align:center;line-height:1.25;font-size:11px}
+ .tile .face{--s:84px!important;border-radius:18px}
+ .tile .face .wm{scale:.75}
+}
+</style>
+<header class="hero" id="top">
+  <div class="core">
+    <svg viewBox="0 0 226 298" fill="none" stroke="currentColor" stroke-width="22" aria-hidden="true"><path d="M0 11H97M11 0V140C11 185 45 214 93 228M24 99H96M121 0V298M110 11H226M215 0V140C215 190 175 217 121 217"/></svg>
+    <div class="tag">Brown Entrepreneurship Program · Special Events</div>
+    <h1>SF Synapse<span>Fall 2026</span></h1>
+    <p>Twelve Brown students, seven rooms and three days in the Bay Area, December 3–5.</p>
+    <a class="cta" href="#firms">See what we learned</a>
+  </div>
+  <div class="tiles" id="tiles"></div>
+</header>
+
+<style>
+.collage{position:relative;height:260vh;background:var(--deep);color:var(--pink)}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.stage .ttl{position:relative;z-index:5;text-align:center;pointer-events:none;padding:0 20px}
+.stage h2{font-size:clamp(52px,11vw,150px);line-height:.92;color:var(--pink)}
+.stage h2 em{font-style:normal;color:var(--red)}
+.stage .ttl p{max-width:34ch;margin:14px auto 0;color:#e9c9c4}
+.ph{position:absolute;left:50%;top:50%;width:var(--w);border-radius:14px;overflow:hidden;box-shadow:0 24px 40px -18px rgba(0,0,0,.6);will-change:transform;background:#5a3e31}
+.ph img{width:100%;height:100%;object-fit:cover;aspect-ratio:var(--ar)}
+.ph figcaption{position:absolute;left:8px;bottom:8px;font:11px/1 "DM Mono",monospace;background:rgba(51,34,26,.85);color:var(--pink);padding:5px 8px;border-radius:99px}
+</style>
+<section class="collage" id="photos" aria-label="Trip photo collage">
+  <div class="stage" id="stage">
+    <div class="ttl"><h2>Beyond<br>the <em>pitch</em></h2><p>Lobbies, video AMAs, rooftop views, matching Reach hats and a wall of cowboy hats.</p></div>
+  </div>
+</section>
+
+<style>
+.strip{background:var(--deep);color:var(--pink);padding:0 0 80px}
+.strip .head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.strip h3{font-size:clamp(28px,4vw,40px)}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 18px;scrollbar-width:thin}
+.rail figure{flex:none;margin:0;width:min(78vw,520px);scroll-snap-align:center}
+.rail img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+.rail figcaption{margin-top:10px;font-size:14px;color:#e9c9c4}
+.rail figcaption b{color:var(--pink)}
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--pink);background:transparent;color:var(--pink);font-size:20px}
+.arrows button:hover{background:var(--pink);color:var(--deep)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:56px;border-top:1px solid #5d4438;padding-top:28px}
+.stats b{display:block;font:400 clamp(44px,6vw,72px)/1 Anton,sans-serif;color:var(--pink)}
+.stats span{color:#e9c9c4;font-size:14px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}}
+</style>
+<section class="strip" aria-label="Photo gallery">
+  <div class="wrap head"><h3>Every stop, in order</h3><div class="arrows"><button id="prev" aria-label="Previous photo">←</button><button id="next" aria-label="Next photo">→</button></div></div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Scrollable photo gallery"></div>
+  <div class="wrap stats">
+    <div><b>12</b><span>students across 9 concentrations</span></div>
+    <div><b>7</b><span>firms, from pure seed to $90B+ AUM</span></div>
+    <div><b>13</b><span>hosts, founders and investors</span></div>
+    <div><b>3</b><span>days, 4:20 AM call time included</span></div>
+  </div>
+</section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 22px}
+.filters button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:10px 16px;font-size:14px;font-weight:500;min-height:44px}
+.filters button[aria-pressed=true]{background:var(--brown);border-color:var(--brown);color:var(--pink)}
+.mix{display:flex;height:14px;border-radius:99px;overflow:hidden;margin-top:28px}
+.mix i{display:block}
+.mixkey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft);margin-top:10px}
+.mixkey span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;gap:14px;transition:opacity .25s,transform .25s}
+.st.dim{opacity:.28;transform:scale(.98)}
+.av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:400 18px/1 Anton,sans-serif;color:#fff;background:var(--c)}
+.st h3{font:700 16px/1.2 "DM Sans",sans-serif}
+.st .yr{font-size:13px;color:var(--red);font-weight:700;margin:2px 0 6px}
+.st p{margin:0;font-size:14px;color:var(--soft);line-height:1.45}
+.st .fx{font-size:14px;color:var(--ink);margin-bottom:4px}
+</style>
+<section class="sec" id="room">
+  <div class="wrap">
+    <div class="kicker">Who was in the room</div>
+    <h2>Twelve students, very different starting points</h2>
+    <p class="lead">Pre-meds building health tools, neuroscientists who had worked in venture, an aspiring robotics founder and seniors headed to consumer brands. The mix shaped the questions we asked at every stop.</p>
+    <div class="mix" id="mix"></div><div class="mixkey" id="mixkey"></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter by field"></div>
+    <div class="roster" id="roster"></div>
+  </div>
+</section>
+
+<style>
+.themes{background:var(--brown);color:var(--pink)}
+.themes .lead{color:#e9c9c4}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:40px}
+.th{background:#5b4033;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.th h3{font-size:clamp(26px,3vw,32px);color:var(--pink)}
+.th p{margin:0;color:#f0d6d2;font-size:15.5px}
+.th ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px;color:#f0d6d2}
+.th li b{color:#fff;font-weight:700}
+.heard{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.heard .pill{background:transparent;color:var(--pink);border-color:#a3786a}
+.n{font:400 15px/1 Anton,sans-serif;color:var(--red);background:var(--pink);width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+</style>
+<section class="sec themes" id="themes">
+  <div class="wrap">
+    <div class="kicker">Recurring themes</div>
+    <h2>What we heard more than once</h2>
+    <p class="lead">Different firms, different stages, and the same ideas kept coming back. Each card lists where we heard it.</p>
+    <div class="tgrid" id="tgrid"></div>
+  </div>
+</section>
+
+<style>
+.firm{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;margin-top:40px}
+.fnav{position:sticky;top:84px;align-self:start;display:grid;gap:6px}
+.fnav button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;min-height:48px;font-weight:700;font-size:15px}
+.fnav button small{font-weight:400;color:var(--soft);font-size:12px}
+.fnav button[aria-selected=true]{background:var(--brown);color:var(--pink);border-color:var(--brown)}
+.fnav button[aria-selected=true] small{color:#e9c9c4}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.panel .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.panel .top img{width:100%;height:100%;min-height:260px;object-fit:cover}
+.panel .meta{padding:28px}
+.noimg{background:var(--deep);display:grid;place-items:center;min-height:260px}.noimg .wm{color:var(--pink)!important;scale:2}
+.panel h3{font-size:clamp(34px,4vw,48px);color:var(--brown)}
+.panel .when{display:inline-block;margin:10px 0 12px;background:var(--brown);color:var(--pink);font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px}
+.panel .addr{font-size:14px;color:var(--soft)}
+.panel .about{font-size:15px;margin:12px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.facts span{background:var(--chip);font-size:12.5px;font-weight:500;padding:5px 10px;border-radius:6px}
+.body{padding:28px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;border-top:1px solid var(--line)}
+.body h4{margin:0 0 12px;font-size:14px;color:var(--red)}
+.tk{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.tk li{padding-left:18px;position:relative}
+.tk li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.tk b{display:block}
+.tk span{color:var(--soft);font-size:15px}
+.stuck{background:var(--pink);color:var(--deep);border-radius:18px;padding:22px;margin-bottom:18px}
+.stuck .sq{display:block;font:400 clamp(24px,2.6vw,30px)/1.1 Anton,sans-serif}
+.stuck small{display:block;margin-top:10px;font-size:13px}
+.people{display:grid;gap:10px}
+.pp{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px}
+.pp .av{width:42px;height:42px;font-size:16px}
+.pp b{display:block;font-size:15px}.pp span{font-size:13px;color:var(--soft)}
+:root:where([data-theme=dark]) .panel h3{color:var(--pink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .panel h3{color:var(--pink)}}
+@media(max-width:900px){.firm{grid-template-columns:minmax(0,1fr)}.fnav{position:static;display:flex;overflow-x:auto;padding-bottom:6px}.fnav button{flex:none}.fnav button small{display:none}.panel .top,.body{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="firms">
+  <div class="wrap">
+    <div class="kicker">Firm by firm</div>
+    <h2>Seven rooms, seven lenses</h2>
+    <p class="lead">In visit order. Pick a firm to see who we met, what they told us and the line that stuck.</p>
+    <div class="firm">
+      <div class="fnav" id="fnav" role="tablist" aria-label="Firms"></div>
+      <article class="panel" id="panel" role="tabpanel" aria-live="polite"></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.voices{background:var(--pink);color:var(--deep)}
+.voices h2{color:var(--deep)}
+.voices .lead{color:#6e4d42}
+.qwall{columns:3 320px;column-gap:16px;margin-top:40px}
+.q{break-inside:avoid;margin:0 0 16px;background:#fff;border-radius:20px;padding:26px}
+.q:nth-child(3n+1){background:var(--deep);color:var(--pink)}
+.q blockquote{margin:0;font:400 clamp(24px,2.4vw,30px)/1.12 Anton,sans-serif}
+.q p{margin:14px 0 0;font-size:14.5px;line-height:1.5;opacity:.85}
+.q figcaption{margin-top:14px;font-size:13px;font-weight:700;color:var(--red)}
+</style>
+<section class="sec voices" id="voices">
+  <div class="wrap">
+    <div class="kicker">Student voices</div>
+    <h2>In their words</h2>
+    <p class="lead">Highlights from the reflections trip participants wrote after flying home.</p>
+    <div class="qwall" id="qwall"></div>
+  </div>
+</section>
+
+<style>
+.back{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:36px}
+.bk{border-top:3px solid var(--red);padding-top:16px}
+.bk b{display:block;font:400 26px/1.1 Anton,sans-serif;color:var(--brown);margin-bottom:8px}
+.bk p{margin:0;color:var(--soft);font-size:15px}
+:root:where([data-theme=dark]) .bk b{color:var(--pink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bk b{color:var(--pink)}}
+</style>
+<section class="sec" id="back">
+  <div class="wrap">
+    <div class="kicker">Back on campus</div>
+    <h2>What we're bringing to Brown</h2>
+    <div class="back" id="backgrid"></div>
+  </div>
+</section>
+
+<style>
+.ctab{width:100%;border-collapse:collapse;margin-top:32px;font-size:15px}
+.ctab th{text-align:left;font-size:13px;color:var(--soft);font-weight:500;padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.ctab td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ctab .who{display:flex;gap:12px;align-items:center}
+.ctab .who .av{width:40px;height:40px;font-size:15px}
+.ctab small{display:block;color:var(--soft);font-size:13px}
+.ctab .grp td{background:var(--chip);font:400 18px/1 Anton,sans-serif;padding:12px}
+.li{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:14px;color:var(--red);min-height:44px}
+.mail{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mail code{font:13px "DM Mono",monospace;overflow-wrap:anywhere}
+.copy{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:12px;min-height:34px}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+@media(max-width:700px){.ctab thead{display:none}.ctab tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.ctab td{border:0;padding:4px 0}.ctab .grp{border:0}.ctab .grp td{padding:12px}}
+</style>
+<section class="sec" id="contacts" style="padding-top:20px">
+  <div class="wrap">
+    <div class="kicker">Contacts</div>
+    <h2>Reach out</h2>
+    <p class="lead">Everyone who hosted us, grouped by firm, with LinkedIn and email. Pronunciation notes are included where we have them.</p>
+    <table class="ctab"><thead><tr><th>Name</th><th>LinkedIn</th><th>Email</th></tr></thead><tbody id="ctab"></tbody></table>
+    <p class="note">Email links may not open from inside this page, so each address is shown with a Copy button.</p>
+  </div>
+</section>
+
+<style>
+footer{background:var(--deep);color:var(--pink);padding:56px 0}
+footer .wrap{display:flex;gap:24px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+footer svg{width:48px;height:auto}
+footer b{font:400 34px/1 Anton,sans-serif;display:block}
+footer span{color:#e9c9c4;font-size:14px}
+</style>
+<footer><div class="wrap">
+  <div style="display:flex;gap:18px;align-items:center"><svg viewBox="0 0 226 298" fill="none" stroke="currentColor" stroke-width="22" aria-hidden="true"><path d="M0 11H97M11 0V140C11 185 45 214 93 228M24 99H96M121 0V298M110 11H226M215 0V140C215 190 175 217 121 217"/></svg><div><b>SF Synapse · Fall 2026</b><span>Brown Entrepreneurship Program · Special Events</span></div></div>
+  <span>Acrew · YC · Reach · OpenAI · a16z · Cowboy · Rapyd</span>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cols=['#e5473a','#4b3226','#c98a6b','#8c5a46','#d9737c','#6f4b3b','#b8573f'];
+
+/* ---------- firms ---------- */
+const firms=[
+{id:'acrew',name:'Acrew Capital',short:'Acrew',when:'Thu · Dec 3 · 1:00 PM',addr:'473 Jackson St, 3rd Floor, San Francisco',img:'img/acrew_group.jpg',
+ wm:'<span style="font:700 30px/1 DM Sans;letter-spacing:-.04em">acrew</span>',pos:[12,18],
+ about:'Thesis-driven firm founded in 2019, investing from pre-seed through growth in data and security, healthcare and fintech.',
+ facts:['Founded 2019','$700M raised Oct 2024','Pre-seed → growth','Brown alumni partners'],
+ tk:[['Location is not destiny','Innovation is spread out: Boston leads in bio and robotics, London and the Nordics in AI infrastructure, and Waterloo is a top OpenAI hiring school. Being outside the bubble can sharpen independent thinking.'],
+  ['Moats depend on the layer','Physical AI and neurotech keep IP and hardware moats. Regulated software needs a data moat. At the app layer, distribution is the moat, and it produces data sub-moats like trace and preference data.'],
+  ['The test for a data moat','Does the business get stronger or weaker as frontier models improve?'],
+  ['Early GTM is about the founder','At pre-seed, look for hustle and customer obsession. Whisperflow hit about $20M in revenue mostly organically, with the founder personally driving sales.'],
+  ['Operate before you invest','Skip venture straight out of college. Get inside an interesting company, and never apply anywhere without also finding the person on LinkedIn.']],
+ stuck:['Kunaal emailed 100 people to break into venture. Two replied.','Cold outreach works'],
+ people:['Kunaal Patel','Aliisa Rosenthal']},
+{id:'yc',name:'Y Combinator',short:'YC',when:'Thu · Dec 3 · 6:00 PM + dinner',addr:'560 20th St, Pier 70, Dogpatch',img:'img/yc2.jpg',
+ wm:'<span style="font:700 40px/.9 DM Sans;display:block">Y</span><span style="font:700 14px/1 DM Sans;display:block;margin-top:6px">Combinator</span>',pos:[87,17],
+ about:'The accelerator behind Airbnb, Stripe and DoorDash. Four batches a year, a $500K standard deal, and dinner with a visiting partner in the office.',
+ facts:['Founded 2005','4 batches / year','$500K standard deal','W27 starts in ~4 weeks'],
+ tk:[['It is almost always the founders','The idea is an extension of the founder. The key question: how well do you know your users? Traction, interviews and a path to scale beat a clever whiteboard concept.'],
+  ['Hard tech: show the work','No working product needed, but bring CAD, a bill of materials, the regulatory path and named stakeholders. Pitch an execution plan, not an idea.'],
+  ['The real moat is the idea maze','Homejoy\'s founder worked as a cleaner for a month. Stripe\'s "Collison installation" set customers up on the spot. That closeness from 0 to 1 cannot be copied.'],
+  ['Sales is the core founder skill','Sell slightly ahead of the product. Price higher than feels comfortable, and offer a discounted pilot if needed. You do it badly 200 times, then it clicks.'],
+  ['Founders run out of steam before rivals kill them','Hunger to win plus gratitude keeps you going. Regret is usually about what you didn\'t do.']],
+ stuck:['"Take the no, not the reason."','Turn objections into "If I fixed these five things, would you use it?"'],
+ people:['Thomson Nguyen']},
+{id:'reach',name:'Reach Capital',short:'Reach',when:'Fri · Dec 4 · 9:00 AM',addr:'474 Bryant St, San Francisco',img:'img/reach.jpg',
+ wm:'<span style="font:400 34px/1 Anton">Reach</span>',pos:[7,50],
+ about:'Early-stage firm backing learning, health and work, spun out of NewSchools Venture Fund. About $1B across five funds; half the partners are former educators.',
+ facts:['~$1B AUM · Fund 5 $230M','125 active companies','Handshake · Replit · Canvas','AI should superpower humans'],
+ tk:[['Missionaries over mercenaries','They back obsession with the problem, not the technology. Mercenary founders leave when district sales get hard, and this is a 10–15 year journey.'],
+  ['Founder–market fit','Why are you uniquely positioned? An earned secret, lived experience or deep domain insight. Replit and Handshake both started from the founder\'s own need.'],
+  ['Hard go-to-market is a moat','K-12 and healthcare split the user from the buyer. Merit Health\'s "sandwich method": a free salary-benchmark hook physicians love, plus crisp ROI for the CHRO.'],
+  ['The best deals split the committee','Consensus deals raise suspicion internally.'],
+  ['Proof of work beats logos','Show what you\'ve built. Take writing, philosophy and debate: founders who can\'t tell their story can\'t fundraise.']],
+ stuck:['ChatGPT may already be the world\'s largest edtech company.','On the next 10–20 years of learning'],
+ people:['Wayee Chu','Caoimhe MacRunnels']},
+{id:'openai',name:'OpenAI',short:'OpenAI',when:'Fri · Dec 4 · 10:30 AM–1:30 PM',addr:'1455 3rd St, Mission Bay',img:'img/img_7175.jpg',
+ wm:'<span style="font:500 25px/1 DM Sans;letter-spacing:-.02em">OpenAI</span>',pos:[92,48],
+ about:'Office tour, a careers presentation, an in-person AMA with Peter Welinder (joined late 2016 as a research scientist, physics background, now leading consumer hardware), a video AMA with CFO Sarah Friar, a video call with Sam Altman and lunch at the OpenAI Cafe.',
+ facts:['Tour + 3 AMAs','Lunch at the OpenAI Cafe','Consumer hardware team'],
+ tk:[['Sam Altman · Plan for AI going right','Think past the worst case. A richer society with more autonomy, where material abundance arrives and agency, the ability to have control, becomes what matters.'],
+  ['Sam Altman · Biology is next after math','Applied science and bio are the next frontier. Look at what happened in math, then find the major discoveries in your field and the machines and companies forming around that research.'],
+  ['Sam Altman · You still have to learn to think','AI in education hasn\'t replaced learning to reason. Like writing an essay, the goal is to extend your own ability to think, reason and persuade.'],
+  ['Sarah Friar · Get into the room, and learn to pitch','Business plans and decks matter less than being ready to speak in a room. Practice your pitch with AI by asking it to take on an investor persona.'],
+  ['Sarah Friar · Skills over resume','Be curious and explore every option, put your hand up early and often (yes, for the extra project), and master the fundamentals: turning data into a story.'],
+  ['Sarah Friar · Blind evaluation','Using technology to judge ideas blind can strip out bias and make the decision about the work, not the person.'],
+  ['Peter Welinder · Robots need a strong base model','From the Rubik\'s-cube robot hand to sim-to-real: robots break in physical environments, so you simulate them and start from a good base model. The final frontier is real robots doing real work.'],
+  ['Peter Welinder · Skills for the next five years','For students heading into AI robotics: hardware, algorithms and data infrastructure.'],
+  ['Peter Welinder · Taste is the human job','Codex can estimate CNC machining time and cost so you can negotiate it down, and physical tasks like soldering can run overnight. Deciding direction, what an experiment should look like and where humans are needed, is still on you.']],
+ stuck:['Codex just implements ideas. Taste is the human part.','From Peter Welinder\'s AMA, as we noted it'],
+ people:['Peter Welinder','Sarah Friar','Sam Altman','Rachel Quock','Lauren Speiser']},
+{id:'a16z',name:'Andreessen Horowitz',short:'a16z',when:'Fri · Dec 4 · 3:00–4:00 PM',addr:'2865 Sand Hill Rd, Menlo Park',img:'img/img_2859.jpg',
+ wm:'<span style="font:700 32px/1 DM Sans;letter-spacing:-.03em">a16z</span>',pos:[14,82],
+ about:'Founded 2009, $90B+ under management after raising $15B+ in January 2026. We met Owen Colby, a Brown alum on the AI Infrastructure team focused on cybersecurity.',
+ facts:['Founded 2009','$90B+ AUM','AI infrastructure · cyber','Brown alum host'],
+ tk:[['Two open lanes in security','AI safety infrastructure for enterprises deploying agents, and governing employee "vibe coding": apps built on proprietary data that security teams can\'t see.'],
+  ['CISOs want neutral vendors','Labs selling security for the problems they created face a conflict of interest. Buyers prefer pure-play, model-agnostic tools.'],
+  ['Robotics is judged on data','Investors asked whether a team can get the data and real deployments a robot needs. The demo mattered less than expected.'],
+  ['Where to start your career','Software engineering at an AI-first company or lab first. Consulting is a solid start if you don\'t stay too long. AI transformation consulting is underrated.'],
+  ['Picking a startup to join','Prior exits at scale, repeat top-talent hiring, then pedigree. At Series A, join about six months after the raise. And ask VCs which companies are worth joining.']],
+ stuck:['VCs have asymmetric information. Ask them where to work.','Owen\'s advice for job-seekers'],
+ people:['Owen Colby']},
+{id:'cowboy',name:'Cowboy Ventures',short:'Cowboy',when:'Fri · Dec 4 · ~4:30 PM',addr:'525 Lytton Ave, Palo Alto',img:'img/img_2882.jpg',
+ wm:'<span style="font:400 28px/1 Anton;letter-spacing:.02em">COWBOY</span>',pos:[84,82],
+ about:'Pure seed fund founded in 2012 by Aileen Lee, who coined "unicorn." About 70% of its investments are made before the company has a product.',
+ facts:['Founded 2012','Pre-seed & seed','~70% pre-product','Drata · Guild · Arcol'],
+ tk:[['A believable path to data and deployments','For early robotics, investors weighed whether the team can get real-world data and deployments over how good the demo looked.'],
+  ['Beyond the idea','Building a successful company means bringing together the right people and understanding what consumers want.'],
+  ['Help past the check','Cowboy works with founders on recruiting, product, go-to-market and fundraising.']],
+ stuck:['The demo mattered much less than I expected.','A student aiming to found an intelligent robotics company'],
+ people:['Jonathan Nirenberg']},
+{id:'rapyd',name:'Rapyd',short:'Rapyd',when:'Sat · Dec 5 · 8:30 AM brunch',addr:'Cafe de Casa',img:'img/brunch.jpg',op:'center 70%',
+ wm:'<span style="font:700 28px/1 DM Sans;letter-spacing:-.02em">rapyd</span>',pos:[31,85],
+ about:'Brunch with a Brown alum at Rapyd, the global payments company that gives businesses one integration to collect, pay out and build financial products across 100+ countries.',
+ facts:['Founded 2016','100+ countries','Alumni brunch'],
+ tk:[['Free distribution is a proof point','If people won\'t engage with it for free, the product likely lacks value. Usage data then shows the pain points to fix; freemium-to-paid conversion proves real demand.'],
+  ['Thesis first, feedback second','100 interviews without a point of view gives you 20 directions, mostly noise. Customers often ask for features that aren\'t core to the go-to-market.'],
+  ['The first check is the hardest','"We\'d love to stay in touch" is a soft no. Investors wait for someone else to move. Some bet on a thesis; others want months of usage and P&L. Storytelling is the closest lever.'],
+  ['Watch the "cool science tool"','Agentic commerce is hyped, but Black Friday showed little real adoption yet.'],
+  ['Build anywhere, but meet in person','The world is flat now. In the Bay Area you\'re one of 100 AI companies seen that week, so diversify your network across places. Nuance still happens face to face.']],
+ stuck:['Curiosity plus high conviction, and willingness to change your mind on new data.','The traits that thrive in tech'],
+ people:[]}
+];
+
+/* ---------- people ---------- */
+const P={
+'Kunaal Patel':{f:'acrew',role:'Investor, AI and healthcare',say:'Pronounced koo-NAHL',li:'https://linkedin.com/in/kunaalpatel1'},
+'Aliisa Rosenthal':{f:'acrew',role:'General Partner · Brown \'05',say:'OpenAI\'s first sales leader',li:'https://linkedin.com/in/aliisa-rosenthal'},
+'Thomson Nguyen':{f:'yc',role:'Visiting Partner',say:'Cofounded Saga Ventures; YC W14',li:'https://linkedin.com/in/randomforest',em:'thomson@ycombinator.com'},
+'Wayee Chu':{f:'reach',role:'Cofounder and General Partner',say:'Learning, work and health',li:'https://linkedin.com/in/wayeechu',em:'wayee@reachcapital.com'},
+'Caoimhe MacRunnels':{f:'reach',role:'Principal, health tech',say:'Pronounced KEE-va',li:'https://linkedin.com/in/caoimhe-macrunnels-9ab496b6',em:'caoimhe@reachcapital.com'},
+'Peter Welinder':{f:'openai',role:'VP and GM, consumer hardware',say:'Led the in-person AMA',li:'https://linkedin.com/in/welinder'},
+'Sarah Friar':{f:'openai',role:'CFO',say:'AMA via video',li:'https://linkedin.com/in/sarah-friar'},
+'Sam Altman':{f:'openai',role:'CEO and cofounder',say:'Joined via video call',li:'https://www.linkedin.com/in/samaltman'},
+'Rachel Quock':{f:'openai',role:'Events team',say:'Coordinated our visit',em:'rachel.quock@c-openai.com'},
+'Lauren Speiser':{f:'openai',role:'Experience design',say:'Hosted us on site',li:'https://www.linkedin.com/in/lauren-speiser/',em:'speiser@openai.com'},
+'Owen Colby':{f:'a16z',role:'Investing Partner, AI Infrastructure',say:'Brown alum · cybersecurity',li:'https://linkedin.com/in/owencolby',em:'ocolby@a16z.com'},
+'Jonathan Nirenberg':{f:'cowboy',role:'Principal',say:'Goes by Jonny',li:'https://linkedin.com/in/jonathan-nirenberg',em:'jonny@cowboy.vc'}
+};
+const ini=n=>n.replace(/\(.*?\)/g,'').split(' ').filter(Boolean).map(w=>w[0]).slice(0,2).join('');
+const colOf=n=>cols[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%cols.length];
+
+/* ---------- hero tiles ---------- */
+const tiles=$('#tiles');
+tiles.innerHTML=firms.map((f,i)=>`<a class="tile" href="#firms" data-f="${f.id}" style="left:${f.pos[0]}%;top:${f.pos[1]}%;translate:-50% -50%;animation-delay:${-i*1.1}s"><div class="face" style="--s:${i%2?108:124}px"><div class="wm">${f.wm}</div></div><span class="pill">${esc(f.name)}</span></a>`).join('');
+tiles.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)show(t.dataset.f)});
+const hero=$('.hero');
+if(!reduce)hero.addEventListener('pointermove',e=>{if(innerWidth<=820)return;const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tiles.querySelectorAll('.tile').forEach((t,i)=>{const d=12+(i%3)*8;t.style.transform=`translate(${-x*d}px,${-y*d}px)`})});
+
+/* ---------- photos ---------- */
+const photos=[
+['img/img_1762.jpg','Day 1 · touchdown',3/4,-30,-26,15,-6],
+['img/acrew_group.jpg','Acrew Capital',4/3,-34,8,20,4],
+['img/sfmoma.jpg','SFMOMA',3/4,-15,-30,12,3],
+['img/yc2.jpg','Y Combinator',16/9,20,-33,17,-3],
+['img/img_7175.jpg','OpenAI',4/3,33,-20,19,5],
+['img/img_7177.jpg','AMA with Sarah Friar',4/3,34,17,18,-4],
+['img/img_7204.jpg','OpenAI merch wall',4/3,-14,33,15,-3],
+['img/img_2859.jpg','a16z',4/3,15,34,17,4],
+['img/img_2882.jpg','Cowboy Ventures',4/3,-40,-6,13,-8],
+['img/img_7179.jpg','OpenAI · video AMA',4/3,42,-4,13,7],
+['img/img_2748.jpg','Between sessions',3/4,6,-38,10,6],
+['img/rooftop.jpg','OpenAI rooftop',4/3,-45,30,13,5],
+['img/img_7236.jpg','OpenAI lobby',3/4,46,30,10,-5],
+['img/reach.jpg','Reach Capital',4/3,-46,-34,14,4],
+['img/brunch.jpg','Saturday alumni brunch',3/4,47,-36,10,-6]
+];
+const stage=$('#stage');
+stage.insertAdjacentHTML('beforeend',photos.map(p=>`<figure class="ph" style="--w:clamp(110px,${p[5]}vw,320px);--ar:${p[2]}"><img src="${p[0]}" alt="${esc(p[1])}" loading="lazy"><figcaption>${esc(p[1])}</figcaption></figure>`).join(''));
+const phs=[...stage.querySelectorAll('.ph')],col=$('#photos');
+const ease=t=>1-(1-t)**3;
+function spread(){
+  const r=col.getBoundingClientRect(),tot=r.height-innerHeight;
+  let p=reduce?1:Math.min(1,Math.max(0,-r.top/(tot*.7)));p=ease(p);
+  const sx=innerWidth<600?1.15:1,sy=innerWidth<600?1.05:1;
+  phs.forEach((el,i)=>{const d=photos[i],k=.08+.92*p;
+    el.style.transform=`translate(-50%,-50%) translate(${d[3]*k*sx}vw,${d[4]*k*sy}vh) rotate(${d[6]*(1.6-p*.6)+(1-p)*(i%2?14:-14)}deg) scale(${.55+.45*p})`;
+    el.style.zIndex=Math.round(p*10)+i%3});
+}
+addEventListener('scroll',()=>requestAnimationFrame(spread),{passive:true});addEventListener('resize',spread);spread();
+
+/* rail */
+const rail=$('#rail');
+const railCap={'img/img_1762.jpg':'Landed at SFO, carry-ons only','img/acrew_group.jpg':'Thursday 1:00 PM in Jackson Square','img/sfmoma.jpg':'Free afternoon at the museum','img/yc2.jpg':'Partner conversation and dinner in Dogpatch','img/img_7175.jpg':'Mission Bay with the consumer hardware lead','img/img_7177.jpg':'CFO AMA over video','img/img_7179.jpg':'Another AMA on the big screen','img/img_7204.jpg':'The merch wall','img/img_2748.jpg':'Reading up between sessions','img/img_2859.jpg':'Sand Hill Road with a Brown alum','img/img_2882.jpg':'The hat wall in Palo Alto','img/rooftop.jpg':'Bay views from the Mission Bay roof','img/img_7236.jpg':'The whole crew in the OpenAI lobby','img/reach.jpg':'Friday 9:00 AM, hats on','img/brunch.jpg':'Brunch with a Brown alum from Rapyd before flying home'};
+const order=[0,1,2,3,13,12,10,4,11,5,9,6,7,8,14];
+rail.innerHTML=order.map(i=>`<figure><img src="${photos[i][0]}" alt="${esc(photos[i][1])}" loading="lazy"><figcaption><b>${esc(photos[i][1])}</b> · ${esc(railCap[photos[i][0]]||'')}</figcaption></figure>`).join('');
+const step=d=>{const w=rail.querySelector('figure').offsetWidth+16;rail.scrollBy({left:d*w,behavior:reduce?'auto':'smooth'})};
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+/* ---------- roster ---------- */
+const fields={eng:['Engineering','#e5473a'],cs:['Computer science','#4b3226'],neuro:['Neuroscience','#c98a6b'],econ:['Econ & math','#d9737c'],ia:['Intl. affairs & entrepreneurship','#8c5a46'],med:['Pre-med','#b8573f']};
+const students=[
+['Anika Sinha','Junior','Design Engineering + Biophysics, pre-med','Background in a health startup at the intersection of insurance and AI.',['eng','med']],
+['Carter Weiss','Sophomore','Applied Math–Economics','Interested in media, finance and venture.',['econ']],
+['Shaurya Mittal','Freshman','Weighing CS or Mechanical Engineering','Interested in intelligent robotics and sustainability; fine-tuning robot learning models.',['cs','eng']],
+['Justine Khadavi','Junior','International Affairs + Entrepreneurship','Interned at a maritime-focused VC.',['ia']],
+['Sola Yamashita','Sophomore','Computational Neuroscience + History','Previously worked in venture in Southern California.',['neuro']],
+['Chloe Tan','Sophomore','Economics + Decision Sciences','Gap year at a design firm, with consumer AI hardware experience.',['econ']],
+['Nya Muir','Senior','International & Public Affairs + Entrepreneurship','Finance and sales background; returning to Estée Lauder after graduation.',['ia']],
+['Razanne Shoukfeh','Senior','International & Public Affairs + Entrepreneurship','Worked with an education startup, a human capital accelerator and a healthcare AI startup.',['ia']],
+['Tiger (Mahu) Jiang','Sophomore · from the UK','Computational Neuroscience + Philosophy','Research at an MIT neuroscience lab, a VC internship and film work at ByteDance.',['neuro']],
+['Nikos Koss','Junior','Computer Science, pre-med','Building a health tech startup around home care problems.',['cs','med']],
+['Jula He','Sophomore','Business Economics','VC internship across edtech, AI and health tech, plus investment banking and a founder podcast.',['econ']],
+['Ryan Zheng','Sophomore','CS + Cognitive Neuroscience, pre-med','Bioengineering research in NYC; building something in wearables.',['cs','neuro','med']]
+];
+const cnt={};students.forEach(s=>s[4].forEach(k=>cnt[k]=(cnt[k]||0)+1));
+const tot=Object.values(cnt).reduce((a,b)=>a+b,0);
+$('#mix').innerHTML=Object.keys(fields).map(k=>`<i style="width:${cnt[k]/tot*100}%;background:${fields[k][1]}" title="${fields[k][0]}"></i>`).join('');
+$('#mixkey').innerHTML=Object.keys(fields).map(k=>`<span style="--c:${fields[k][1]}">${fields[k][0]} · ${cnt[k]}</span>`).join('');
+$('#roster').innerHTML=students.map(s=>`<div class="st" data-k="${s[4].join(' ')}"><div class="av" style="--c:${fields[s[4][0]][1]}">${esc(ini(s[0]))}</div><div><h3>${esc(s[0])}</h3><div class="yr">${esc(s[1])}</div><div class="fx">${esc(s[2])}</div><p>${esc(s[3])}</p></div></div>`).join('');
+const fl=$('#filters');
+fl.innerHTML=`<button aria-pressed="true" data-k="all">Everyone</button>`+Object.keys(fields).map(k=>`<button aria-pressed="false" data-k="${k}">${fields[k][0]}</button>`).join('');
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const k=b.dataset.k;document.querySelectorAll('.st').forEach(c=>c.classList.toggle('dim',k!=='all'&&!c.dataset.k.split(' ').includes(k)))});
+
+/* ---------- themes ---------- */
+const themes=[
+['Bet on the founder','Almost every firm said the person matters more than the pitch.',[['YC','The idea is an extension of the founder.'],['Reach','Missionaries over mercenaries; founder–market fit.'],['a16z','Prior exits and repeat top-talent hiring are the strongest signals.']],['YC','Reach','a16z','Acrew']],
+['Know your user cold','Closeness to customers is both the validation and the moat.',[['YC','Go deep into the idea maze; Homejoy and the Collison installation.'],['Reach','A partner spent a day driving with a portfolio team to watch customers.'],['Rapyd','Free usage is the first honest signal of value.']],['YC','Reach','Rapyd','Acrew']],
+['Moats depend on the layer','No single answer to "what\'s defensible."',[['Acrew','Hardware → IP, regulated → data, app layer → distribution.'],['YC','Depth of user understanding beats "distribution is your moat."'],['Reach','A hard go-to-market like K-12 is itself a moat.']],['Acrew','YC','Reach']],
+['Hold a thesis, then sell it','Conviction first, feedback second, storytelling always.',[['YC','Sales is the core founder skill. Take the no, not the reason.'],['Rapyd','100 interviews without a point of view is noise.'],['Reach','Founders who can\'t tell their story can\'t fundraise.'],['OpenAI','Sarah Friar: get into the room, and turn data into a story.']],['YC','Rapyd','Reach','OpenAI']],
+['You can build from anywhere','Distance from SF can be an edge, but the network still matters.',[['Acrew','Waterloo and the East Coast keep producing breakout teams.'],['Rapyd','The world is flat; diversify your network across hubs.'],['Reach','Accelerators mainly buy access to the SF network.']],['Acrew','Rapyd','Reach']],
+['Operate before you invest','Nobody told us to go straight into VC.',[['Acrew','Operating experience pays 10x later.'],['a16z','Start in engineering at an AI-first company, or consult briefly.'],['Reach','Proof of work beats logos, GPA and school name.']],['Acrew','a16z','Reach']],
+['Optimism with eyes open','Clear about the risks, still building.',[['OpenAI','Sam Altman asked us to picture AI going right: richer, with more autonomy.'],['YC','A correction will come; real user value is the insulation.'],['Reach','AI should superpower people, and the hype has done a disservice.']],['OpenAI','YC','Reach']]
+];
+$('#tgrid').innerHTML=themes.map((t,i)=>`<div class="th"><div class="n">${i+1}</div><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p><ul>${t[2].map(x=>`<li><b>${esc(x[0])}:</b> ${esc(x[1])}</li>`).join('')}</ul><div class="heard">${t[3].map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</div></div>`).join('');
+
+/* ---------- firm panels ---------- */
+const fnav=$('#fnav'),panel=$('#panel');
+fnav.innerHTML=firms.map(f=>`<button role="tab" id="t-${f.id}" data-f="${f.id}" aria-selected="false">${esc(f.name)}<small>${esc(f.when.split(' · ').slice(0,2).join(' '))}</small></button>`).join('');
+function show(id){
+  const f=firms.find(x=>x.id===id)||firms[0];
+  fnav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.f===f.id));
+  panel.setAttribute('aria-labelledby','t-'+f.id);
+  const ppl=f.people.length?f.people.map(n=>`<div class="pp"><div class="av" style="--c:${colOf(n)}">${esc(ini(n))}</div><div><b>${esc(n)}</b><span>${esc(P[n].role)}</span></div></div>`).join(''):`<div class="pp"><div class="av" style="--c:#b8573f">EP</div><div><b>Brown alum at Rapyd</b><span>Hosted our Saturday brunch</span></div></div>`;
+  panel.innerHTML=`<div class="top">${f.img?`<img src="${f.img}" alt="${esc(f.name)} visit" style="object-position:${f.op||'center'}">`:`<div class="noimg"><div class="wm">${f.wm}</div></div>`}<div class="meta"><h3>${esc(f.name)}</h3><span class="when">${esc(f.when)}</span><div class="addr">${esc(f.addr)}</div><p class="about">${esc(f.about)}</p><div class="facts">${f.facts.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></div>
+  <div class="body"><div><h4>What they told us</h4><ul class="tk">${f.tk.map(t=>`<li><b>${esc(t[0])}</b><span>${esc(t[1])}</span></li>`).join('')}</ul></div>
+  <div><div class="stuck"><div class="sq">${esc(f.stuck[0])}</div><small>${esc(f.stuck[1])}</small></div><h4>Who we met</h4><div class="people">${ppl}</div></div></div>`;
+}
+fnav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.f)});
+fnav.addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const bs=[...fnav.children],i=bs.indexOf(document.activeElement),n=bs[(i+(/Down|Right/.test(e.key)?1:-1)+bs.length)%bs.length];n.focus();show(n.dataset.f)});
+show('acrew');
+
+/* ---------- voices ---------- */
+const quotes=[
+['Perception does change how you do something.','Since coming back, I look at my own goals by working backwards from the goal, not just thinking about reaching something extremely far.','Reflecting on the OpenAI visit'],
+['The demo seemed to matter much less than I expected.','Fine-tuning robot models had already shown me how much performance depends on data. Synapse showed me investors see the same bottleneck as a business risk.','On a16z and Cowboy Ventures'],
+['Building a company extends far beyond having a good idea.','Especially when it comes to bringing together the right people and understanding what consumers actually want.','On OpenAI and Cowboy Ventures'],
+['Synapse challenged me to think more ambitiously, embrace uncertainty, and actively pursue opportunities to build.','One of the most transformative experiences of my time at Brown so far.','On the trip as a whole'],
+['There is still so much room to explore and create.','I had begun to feel the AI landscape was becoming homogeneous. Hearing about cybersecurity and EdTech reminded me otherwise.','On OpenAI, Reach and a16z'],
+['Entrepreneurship is less about being in the right place and more about having the initiative to act.','Acrew changed my assumption that proximity to Silicon Valley is essential. Paired with YC\'s advice to launch before you feel ready, it pushed me to be more proactive.','On Acrew and Y Combinator']
+];
+$('#qwall').innerHTML=quotes.map(q=>`<figure class="q"><blockquote>“${esc(q[0])}”</blockquote><p>${esc(q[1])}</p><figcaption>Synapse student · ${esc(q[2])}</figcaption></figure>`).join('');
+
+/* ---------- back to brown ---------- */
+const back=[
+['Deep-tech VC sessions','Run Brown Venture Accelerator sessions on how VCs evaluate deep-tech and robotics startups, and push teams to show a data and deployment plan early.'],
+['Bring the Bay to campus','Use the connections from this trip to bring industry speakers and perspectives to future EP events.'],
+['Cross-disciplinary teams','Lean on Brown\'s mix of concentrations to find overlooked problems, and make it easier for students to take risks.'],
+['Build, don\'t just plan','Carry the "launch before you feel ready" mindset into the Entrepreneurship Practicum and our own projects.']
+];
+$('#backgrid').innerHTML=back.map(b=>`<div class="bk"><b>${esc(b[0])}</b><p>${esc(b[1])}</p></div>`).join('');
+
+/* ---------- contacts ---------- */
+const ct=$('#ctab');
+ct.innerHTML=firms.filter(f=>f.people.length).map(f=>`<tr class="grp"><td colspan="3">${esc(f.name)}</td></tr>`+f.people.map(n=>{const p=P[n];return `<tr><td><div class="who"><div class="av" style="--c:${colOf(n)}">${esc(ini(n))}</div><div><b>${esc(n)}</b><small>${esc(p.role)} · ${esc(p.say)}</small></div></div></td><td>${p.li?`<a class="li" href="${esc(p.li)}" target="_blank" rel="noopener">LinkedIn ↗</a>`:'<small>Not listed</small>'}</td><td>${p.em?`<div class="mail"><code>${esc(p.em)}</code><button class="copy" data-e="${esc(p.em)}">Copy</button></div>`:'<small>Not listed</small>'}</td></tr>`}).join('')).join('');
+ct.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.e);b.textContent='Copied'}catch(x){b.textContent='Select to copy'}setTimeout(()=>b.textContent='Copy',1600)});
+}
+</script>
+</body>
+</html>
