@@ -44,7 +44,7 @@ nav .brand{font-family:Anton,sans-serif;font-size:18px;white-space:nowrap}
   <svg class="mark" viewBox="0 0 226 298" fill="none" stroke="currentColor" stroke-width="24" aria-label="Brown Entrepreneurship Program"><path d="M0 12H97M12 0V140C12 185 45 214 93 228M24 99H96M121 0V298M110 12H226M214 0V140C214 190 175 217 121 217"/></svg>
   <span class="brand">SF Synapse</span>
   <div class="links">
-    <a href="#photos">Photos</a><a href="#room">The room</a><a href="#themes">Themes</a><a href="#firms">Firms</a><a href="#voices">Voices</a><a href="#contacts">Contacts</a>
+    <a href="#photos">Photos</a><a href="#room">The Room</a><a href="#themes">Themes</a><a href="#firms">Firms</a><a href="#voices">Voices</a><a href="#contacts">Contacts</a>
   </div>
 </div></nav>
 
@@ -147,6 +147,9 @@ nav .brand{font-family:Anton,sans-serif;font-size:18px;white-space:nowrap}
 .st .yr{font-size:13px;color:var(--red);font-weight:700;margin:2px 0 6px}
 .st p{margin:0;font-size:14px;color:var(--soft);line-height:1.45}
 .st .fx{font-size:14px;color:var(--ink);margin-bottom:4px}
+.st .sem{display:inline-block;padding:8px 0;margin-top:2px;line-height:1.35;font-size:13px;font-weight:700;color:var(--red);text-decoration:none}
+.st .sem::before{content:"✉";margin-right:6px}
+.st .sem:hover{text-decoration:underline}
 </style>
 <section class="sec" id="room">
   <div class="wrap">
@@ -297,6 +300,22 @@ footer svg{width:48px;height:auto}
 footer b{font:400 34px/1 Anton,sans-serif;display:block}
 footer span{color:#e9c9c4;font-size:14px}
 </style>
+<style>
+.learn{background:var(--red);color:#fff;padding:64px 0}
+.learn h2{color:#fff;font-size:clamp(34px,5vw,56px);max-width:18ch}
+.learn p{max-width:60ch;margin:14px 0 0;font-size:17px;color:#ffe9e6}
+.learn .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.learn .pill{background:transparent;color:#fff;border-color:#fff;font-size:13px;padding:12px 16px;text-decoration:none}
+.learn .pill:hover{background:#fff;color:var(--red)}
+</style>
+<section class="learn" id="learn">
+  <div class="wrap">
+    <h2>To learn more, please do not hesitate to contact us</h2>
+    <p>Any of the twelve students who attended SF Synapse is happy to talk about the trip, the firms we visited or what we're bringing back to Brown. Each email address is also listed on our cards under The Room.</p>
+    <div class="chips" id="reachus"></div>
+  </div>
+</section>
+
 <footer><div class="wrap">
   <div style="display:flex;gap:18px;align-items:center"><svg viewBox="0 0 226 298" fill="none" stroke="currentColor" stroke-width="22" aria-hidden="true"><path d="M0 11H97M11 0V140C11 185 45 214 93 228M24 99H96M121 0V298M110 11H226M215 0V140C215 190 175 217 121 217"/></svg><div><b>SF Synapse · Fall 2026</b><span>Brown Entrepreneurship Program · Special Events</span></div></div>
   <span>Acrew · YC · Reach · OpenAI · a16z · Cowboy · Rapyd</span>
@@ -468,24 +487,25 @@ rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();
 /* ---------- roster ---------- */
 const fields={eng:['Engineering','#e5473a'],cs:['Computer science','#4b3226'],neuro:['Neuroscience','#c98a6b'],econ:['Econ & math','#d9737c'],ia:['Intl. affairs & entrepreneurship','#8c5a46'],med:['Pre-med','#b8573f']};
 const students=[
-['Anika Sinha','Junior','Design Engineering + Biophysics, pre-med','Background in a health startup at the intersection of insurance and AI.',['eng','med']],
-['Carter Weiss','Sophomore','Applied Math–Economics','Interested in media, finance and venture.',['econ']],
-['Shaurya Mittal','Freshman','Weighing CS or Mechanical Engineering','Interested in intelligent robotics and sustainability; fine-tuning robot learning models.',['cs','eng']],
-['Justine Khadavi','Junior','International Affairs + Entrepreneurship','Interned at a maritime-focused VC.',['ia']],
-['Sola Yamashita','Sophomore','Computational Neuroscience + History','Previously worked in venture in Southern California.',['neuro']],
-['Chloe Tan','Sophomore','Economics + Decision Sciences','Gap year at a design firm, with consumer AI hardware experience.',['econ']],
-['Nya Muir','Senior','International & Public Affairs + Entrepreneurship','Finance and sales background; returning to Estée Lauder after graduation.',['ia']],
-['Razanne Shoukfeh','Senior','International & Public Affairs + Entrepreneurship','Worked with an education startup, a human capital accelerator and a healthcare AI startup.',['ia']],
-['Tiger (Mahu) Jiang','Sophomore · from the UK','Computational Neuroscience + Philosophy','Research at an MIT neuroscience lab, a VC internship and film work at ByteDance.',['neuro']],
-['Nikos Koss','Junior','Computer Science, pre-med','Building a health tech startup around home care problems.',['cs','med']],
-['Jula He','Sophomore','Business Economics','VC internship across edtech, AI and health tech, plus investment banking and a founder podcast.',['econ']],
-['Ryan Zheng','Sophomore','CS + Cognitive Neuroscience, pre-med','Bioengineering research in NYC; building something in wearables.',['cs','neuro','med']]
+['Anika Sinha','Junior','Design Engineering + Biophysics, pre-med','Background in a health startup at the intersection of insurance and AI.',['eng','med'],'anika_sinha@brown.edu'],
+['Carter Weiss','Sophomore','Applied Math–Economics','Interested in media, finance and venture.',['econ'],'carter_weiss@brown.edu'],
+['Shaurya Mittal','Freshman','Weighing CS or Mechanical Engineering','Interested in intelligent robotics and sustainability; fine-tuning robot learning models.',['cs','eng'],'shaurya_mittal@brown.edu'],
+['Justine Khadavi','Junior','International Affairs + Entrepreneurship','Interned at a maritime-focused VC.',['ia'],'justine_khadavi@brown.edu'],
+['Sola Yamashita','Sophomore','Computational Neuroscience + History','Previously worked in venture in Southern California.',['neuro'],'sola_yamashita@brown.edu'],
+['Chloe Tan','Sophomore','Economics + Decision Sciences','Gap year at a design firm, with consumer AI hardware experience.',['econ'],'chloe_tan@brown.edu'],
+['Nya Muir','Senior','International & Public Affairs + Entrepreneurship','Finance and sales background; returning to Estée Lauder after graduation.',['ia'],'nya_muir@brown.edu'],
+['Razanne Shoukfeh','Senior','International & Public Affairs + Entrepreneurship','Worked with an education startup, a human capital accelerator and a healthcare AI startup.',['ia'],'razanne_shoukfeh@brown.edu'],
+['Tiger (Mahu) Jiang','Sophomore · from the UK','Computational Neuroscience + Philosophy','Research at an MIT neuroscience lab, a VC internship and film work at ByteDance.',['neuro'],'mahu_jiang@brown.edu'],
+['Nikos Koss','Junior','Computer Science, pre-med','Building a health tech startup around home care problems.',['cs','med'],'nikos_koss@brown.edu'],
+['Jula He','Sophomore','Business Economics','VC internship across edtech, AI and health tech, plus investment banking and a founder podcast.',['econ'],'junle_he@brown.edu'],
+['Ryan Zheng','Sophomore','CS + Cognitive Neuroscience, pre-med','Bioengineering research in NYC; building something in wearables.',['cs','neuro','med'],'ryan_zheng@brown.edu']
 ];
 const cnt={};students.forEach(s=>s[4].forEach(k=>cnt[k]=(cnt[k]||0)+1));
 const tot=Object.values(cnt).reduce((a,b)=>a+b,0);
 $('#mix').innerHTML=Object.keys(fields).map(k=>`<i style="width:${cnt[k]/tot*100}%;background:${fields[k][1]}" title="${fields[k][0]}"></i>`).join('');
 $('#mixkey').innerHTML=Object.keys(fields).map(k=>`<span style="--c:${fields[k][1]}">${fields[k][0]} · ${cnt[k]}</span>`).join('');
-$('#roster').innerHTML=students.map(s=>`<div class="st" data-k="${s[4].join(' ')}"><div class="av" style="--c:${fields[s[4][0]][1]}">${esc(ini(s[0]))}</div><div><h3>${esc(s[0])}</h3><div class="yr">${esc(s[1])}</div><div class="fx">${esc(s[2])}</div><p>${esc(s[3])}</p></div></div>`).join('');
+$('#roster').innerHTML=students.map(s=>`<div class="st" data-k="${s[4].join(' ')}"><div class="av" style="--c:${fields[s[4][0]][1]}">${esc(ini(s[0]))}</div><div><h3>${esc(s[0])}</h3><div class="yr">${esc(s[1])}</div><div class="fx">${esc(s[2])}</div><p>${esc(s[3])}</p><a class="sem" href="mailto:${esc(s[5])}">${esc(s[5]).replace('@','@<wbr>')}</a></div></div>`).join('');
+$('#reachus').innerHTML=students.map(s=>`<a class="pill" href="mailto:${esc(s[5])}">${esc(s[0])}</a>`).join('');
 const fl=$('#filters');
 fl.innerHTML=`<button aria-pressed="true" data-k="all">Everyone</button>`+Object.keys(fields).map(k=>`<button aria-pressed="false" data-k="${k}">${fields[k][0]}</button>`).join('');
 fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const k=b.dataset.k;document.querySelectorAll('.st').forEach(c=>c.classList.toggle('dim',k!=='all'&&!c.dataset.k.split(' ').includes(k)))});
